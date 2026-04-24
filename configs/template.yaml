@@ -1,0 +1,48 @@
+# Template Configuration for EML-Head Experiments
+# Copy this file to create your own custom experiment parameters.
+
+experiment:
+  name: my-custom-experiment        # The specific name for this run
+  group_name: my-experiment-group   # Used for aggregating multiple seeds/variants later
+  tags:
+    - custom
+    - testing
+  sweep:                            # Used when running via `python -m eml_head.cli sweep`
+    seeds: [42, 43, 44]             # List of seeds to run
+    variants: [stable, posonly]     # List of model variants to compare
+    functions: [medium_eml_combo]   # List of target functions
+
+seed: 42                            # Default seed for single runs via `run` command
+
+data:
+  function_name: medium_eml_combo   # See src/eml_head/data.py for available functions
+  x_range: [-2.0, 2.0]              # Domain of the input data
+  num_samples: 1024                 # Total number of generated points
+  train_ratio: 0.7                  # Proportion of data used for training
+  val_ratio: 0.15                   # Proportion of data used for validation
+  # (Test ratio is automatically calculated as 1 - train - val)
+
+model:
+  variant: stable                   # Architecture variant (e.g., stable, posonly, raw, anneal, kan, pysr, mlp)
+  hidden_dim: 16                    # Hidden dimension size
+  clip_value: 5.0                   # Max output clamp boundary for stable variant
+  eps: 0.001                        # Epsilon for log safety
+  anneal:                           # Only used if variant is 'anneal'
+    enabled: false
+    start_clip: 2.0
+    end_clip: 5.0
+
+train:
+  lr: 0.001                         # Initial learning rate
+  epochs: 300                       # Total number of training epochs
+  batch_size: 128                   # Batch size
+  grad_clip: 1.0                    # Gradient clipping norm
+  weight_decay: 0.0                 # L2 regularization
+  log_every: 10                     # Epoch interval for logging metrics
+
+refinement:                         # Phase C refinement settings (used by EML-Head++)
+  enabled: false                    # Enable L-BFGS refinement after initial Adam
+  epochs: 50                        # Refinement epochs
+  lr: 0.0005                        # Refinement learning rate
+  target_variant: stable            # The variant architecture to refine
+  final_clip: 8.0                   # Expanded clip value during refinement

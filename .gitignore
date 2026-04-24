@@ -1,0 +1,40 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environments
+venv/
+.venv/
+env/
+.env
+
+# Data and Models (Managed by DVC in production)
+/data/
+/models/
+
+# Experiment Outputs
+runs/
+outputs/
+notes/cards/
+notes/groups/
+notes/index.md
+
+# Configs (Only track template)
+configs/*.yaml
+!configs/template.yaml
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Julia / PySR artifacts
+*.jl
+julia_env/
+.juliapkg/
+
+# Large binaries and internal caches
+*.tar.gz
+.understand-anything/
+
+AGENT.md

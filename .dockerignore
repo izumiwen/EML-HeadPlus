@@ -1,0 +1,29 @@
+# Git and GitHub
+.git
+.github
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+.pytest_cache
+
+# Data and Experiments
+data/
+models/
+runs/
+outputs/
+notes/
+reports/
+
+# Docker and OS
+Dockerfile
+.dockerignore
+.DS_Store
+
+# Julia
+julia_env/
+.juliapkg/
+*.jl
