@@ -1,6 +1,6 @@
 # EML-Head++: Robust ML Pipeline for Stability Research
 
-[![CI](https://github.com/izumiwen/EML-HeadPP/actions/workflows/ci.yml/badge.svg)](https://github.com/izumiwen/EML-HeadPP/actions)
+[![CI](https://github.com/izumiwen/EML-HeadPlus/actions/workflows/ci.yml/badge.svg)](https://github.com/izumiwen/EML-HeadPlus/actions)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
 
@@ -20,8 +20,6 @@ This repository provides a scalable and modular environment for comparing EML va
 ---
 
 ## 🏗️ Architecture & Design Patterns
-
-We adhere to the best practices outlined in [ML Design Patterns](https://github.com/msaroufim/ml-design-patterns) to ensure code quality:
 
 ### 1. Pipeline Pattern
 The experiment workflow is strictly decoupled into independent stages:
@@ -68,8 +66,8 @@ Infrastructure concerns like logging, early stopping, and checkpointing are hand
 ### Installation
 ```bash
 # Clone the repository
-git clone https://github.com/izumiwen/EML-HeadPP.git
-cd EML-HeadPP
+git clone https://github.com/izumiwen/EML-HeadPlus.git
+cd EML-HeadPlus
 
 # Setup virtual environment
 python3 -m venv venv
